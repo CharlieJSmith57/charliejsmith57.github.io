@@ -458,6 +458,7 @@ html.theme-fade body * { transition: background-color 420ms var(--ease), color 4
 
 /* pipeline steps */
 .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin: 1.5rem 0 2rem; counter-reset: step; }
+@media (min-width: 1025px) { .pipeline--6 { grid-template-columns: repeat(6, 1fr); gap: 0.5rem; } .pipeline--6 .step { padding: 0.85rem 0.75rem; } .pipeline--6 .step b { font-size: 0.92rem; } .pipeline--6 .step span { font-size: 0.78rem; } }
 @media (min-width: 1025px) { .pipeline--7 { grid-template-columns: repeat(7, 1fr); gap: 0.5rem; } .pipeline--7 .step { padding: 0.85rem 0.75rem; } .pipeline--7 .step b { font-size: 0.92rem; } .pipeline--7 .step span { font-size: 0.76rem; } }
 .step { position: relative; padding: 1rem 1rem 1rem; border-radius: var(--r-md); background: var(--paper-2); border: 1px solid var(--stone-200); }
 .step::before { counter-increment: step; content: counter(step, decimal-leading-zero); font-family: var(--font-mono); font-size: 0.68rem; color: var(--brass); letter-spacing: 0.1em; }

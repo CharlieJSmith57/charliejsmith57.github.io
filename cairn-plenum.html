@@ -6,13 +6,13 @@
   <title>Cairn &amp; Plenum — Charlie Smith</title>
   <meta name="description" content="Cairn and Plenum: a LiDAR capture app, a fusion and texture-bake server, and a Mac viewer that turn a building walk-through into a tagged, photo-textured 3D record.">
   <meta property="og:title" content="Cairn & Plenum — Charlie Smith">
-  <meta property="og:image" content="https://charliejsmith57.github.io/assets/images/plenum-unity-hall-splat.jpg">
+  <meta property="og:image" content="https://charliejsmith57.github.io/assets/images/plenum-unity-hall-cutaway.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>(function(){try{var t=localStorage.getItem('theme')||'system';if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=4">
+  <link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -59,16 +59,10 @@
     </section>
 
     <div class="container">
-      <div class="p-cover p-cover--tall" data-reveal>
-        <div class="compare" aria-label="Drag to compare the fused LiDAR mesh with the photo-textured triangle splat">
-          <img src="assets/images/plenum-unity-hall-splat.jpg" alt="Plenum showing a photo-textured triangle splat of a Unity Hall hallway, with the discipline-coloured asset sidebar on the left" width="1600" height="1246">
-          <img class="top" src="assets/images/plenum-unity-hall-mesh.jpg" alt="The same view showing untextured fused LiDAR geometry" width="1600" height="1246">
-          <div class="handle" aria-hidden="true"></div>
-          <span class="hud lbl lbl--l">Fused geometry</span>
-          <span class="hud lbl lbl--r">Textured triangle splat</span>
-          <input type="range" min="0" max="100" value="50" aria-label="Compare geometry and textured splat">
-        </div>
+      <div class="p-cover" data-reveal style="aspect-ratio:2000/1303">
+        <img src="assets/images/plenum-unity-hall-view.jpg" alt="A whole five-storey academic hall in Plenum as one photo-textured 3D model built from iPhone LiDAR walk-throughs" width="2000" height="1303" fetchpriority="high">
       </div>
+      <div class="hero-caption"><span>Unity Hall, WPI · scanned using Cairn</span></div>
     </div>
 
     <div class="container p-body">
@@ -78,8 +72,7 @@
           <ul>
             <li><b>Cairn</b> · iOS / iPadOS capture app</li>
             <li><b>Plenum</b> · macOS viewer &amp; tagger</li>
-            <li><b>SiteScanServer</b> · ingest, fusion, bakes</li>
-            <li><b>SplatTrainer</b> · GPU training service</li>
+            <li><b>Our server</b> · ingest, registration, fusion, texture bakes</li>
           </ul>
         </div>
         <div class="side-block">
@@ -90,16 +83,15 @@
             <li>SceneKit · Metal (MTKView)</li>
             <li>Hand-rolled HTTP server, Linux-portable</li>
             <li>SQLite append-only log</li>
-            <li>Python · PyTorch · gsplat · CUDA</li>
-            <li>Tailscale private network</li>
+            <li>Multi-machine job scheduling</li>
           </ul>
         </div>
         <div class="side-block">
           <h4>By the numbers</h4>
           <ul>
-            <li><b>4</b> repos, 93 commits since July</li>
-            <li><b>485 / 485</b> Swift tests passing</li>
-            <li><b>2</b> buildings in daily use</li>
+            <li><b>14</b> visits fused into one model</li>
+            <li><b>6</b> floors in the largest site</li>
+            <li><b>25 M</b> triangles in one live view</li>
           </ul>
         </div>
       </aside>
@@ -110,14 +102,13 @@
         <p>Cairn and Plenum are the two ends of a system built to fix that. The goal is a single record of a site that gets better with every visit, tagged by trade, that an inspector can actually work in.</p>
 
         <h2>One walk, one record, three tools</h2>
-        <div class="pipeline pipeline--7">
+        <div class="pipeline pipeline--6">
           <div class="step"><b>Capture</b><span>Cairn records LiDAR depth, RGB, panoramas, nameplate OCR and motion into an offline, append-only log.</span></div>
           <div class="step"><b>Sync</b><span>The log queues on-device and flushes over Wi-Fi when the crew is back in range.</span></div>
           <div class="step"><b>Register</b><span>Nameplate-seeded pose plus ICP and wall-plane agreement line every visit up with the last.</span></div>
           <div class="step"><b>Fuse</b><span>Point-cloud reconstruction and TSDF meshing fill reflective-surface gaps.</span></div>
           <div class="step"><b>Bake</b><span>A UV-atlas baker paints photo textures and detail patches onto the mesh.</span></div>
-          <div class="step"><b>Train</b><span>Gaussian and triangle splats are trained per floor on a CUDA box.</span></div>
-          <div class="step"><b>Tag</b><span>Plenum streams the composite floor by floor for MEP tagging and review.</span></div>
+          <div class="step"><b>Tag</b><span>Plenum streams the textured model floor by floor for tagging and review by trade.</span></div>
         </div>
 
         <div class="duo">
@@ -142,8 +133,8 @@
             </div>
             <p>Built for a mouse, a keyboard and a long tagging session. Five ways to see the same space.</p>
             <ul>
-              <li>Architecture, raw LiDAR, fused point cloud, gap-filled mesh, photo-textured composite</li>
-              <li>Metal splat viewer alongside SceneKit views</li>
+              <li>Architecture, raw LiDAR, fused point cloud, gap-filled mesh, photo-textured model</li>
+              <li>Floor plan review for placing each new visit against the building</li>
               <li>MEP asset tagging with one colour per trade</li>
               <li>Change history: click a sign or board to see it from every visit</li>
               <li>Admin, diagnostics and cluster load-manager tabs</li>
@@ -155,9 +146,9 @@
         <p>Cairn runs on the phone in your hand; Plenum runs on the Mac at the desk. Drag either one to turn it over.</p>
         <div class="devices">
           <div class="mac-wrap">
-            <div class="stage" data-device="mac" data-screen="assets/images/plenum-unity-hall-splat.jpg" aria-label="Interactive 3D MacBook showing Plenum. Drag to spin.">
+            <div class="stage" data-device="mac" data-screen="assets/images/plenum-unity-hall-plan.jpg" aria-label="Interactive 3D MacBook showing Plenum. Drag to spin.">
               <canvas aria-hidden="true"></canvas>
-              <img class="fallback" src="assets/images/plenum-unity-hall-splat.jpg" alt="Plenum showing a photo-textured triangle splat of a Unity Hall hallway, with the discipline-coloured asset sidebar on the left" loading="lazy" width="1600" height="1246" draggable="false">
+              <img class="fallback" src="assets/images/plenum-unity-hall-plan.jpg" alt="Plan view of one floor of an academic hall in Plenum, photo-textured from iPhone LiDAR walk-throughs" loading="lazy" width="1548" height="1206" draggable="false">
             </div>
             <div class="device-label"><b>Plenum</b><span class="device-hint">Drag to spin · hover to tilt</span></div>
           </div>
@@ -177,9 +168,8 @@
           <li><strong>Repeat visits.</strong> A second visit is registered per fragment using a nameplate-seeded pose, ICP, and a two-sided “both cameras looked here” agreement test before wall planes are merged. Untrusted fragments are held, not deleted, and re-solved when new evidence arrives.</li>
           <li><strong>Reflective surfaces.</strong> Glass and polished floors leave LiDAR holes. TSDF fusion plus a monocular-depth gap fill close them without inventing geometry the cameras never saw.</li>
           <li><strong>People.</strong> A projection rule across visits removes anyone who was only there once, so the composite shows the building, not the crew.</li>
-          <li><strong>Doubled surfaces.</strong> The splat’s copy of a wall used to float in front of the photo-textured mesh. A per-surface layer rule keeps one, unless LiDAR saw an object there.</li>
-          <li><strong>Load time.</strong> Streaming the composite per floor, bottom-up, took a 10-minute open down to 27 seconds.</li>
-          <li><strong>Compute.</strong> A cluster load manager dispatches fusion, bake and training jobs across a Mac, an RTX 3060 workstation and a rack server over Tailscale.</li>
+          <li><strong>Scale.</strong> The largest site is 14 visits across six floors. The textured model streams floor by floor, so a reviewer is working before the whole building has loaded.</li>
+          <li><strong>Compute.</strong> A load manager dispatches fusion and texture-bake jobs across a workstation and two rack servers, sized to each machine’s memory.</li>
         </ul>
 
         <figure class="figure" data-reveal>
@@ -189,15 +179,10 @@
         </figure>
 
         <div class="results">
-          <div class="result"><span class="num">2.1<small>M</small></span><span class="label">Triangles in one live view</span></div>
-          <div class="result"><span class="num">27<small>s</small></span><span class="label">Composite load, from ~10 min</span></div>
-          <div class="result"><span class="num">50<small>s</small></span><span class="label">To fuse 2.76 M vertices</span></div>
+          <div class="result"><span class="num">25<small>M</small></span><span class="label">Triangles in one live view</span></div>
+          <div class="result"><span class="num">14</span><span class="label">Visits fused into one model</span></div>
+          <div class="result"><span class="num">6</span><span class="label">Floors, stairs and elevators included</span></div>
         </div>
-
-        <figure class="figure" data-reveal>
-          <img src="assets/images/plenum-unity-hall-mesh.jpg" alt="Plenum with the asset sidebar grouped by discipline: structural in iron, mechanical in moss, plumbing in blueprint, electrical in brass, fire protection in ember" loading="lazy" width="1600" height="1246">
-          <figcaption>Plenum, Unity Hall. The sidebar groups every tagged asset by trade; the bar mark in the toolbar is a live readout of how many assets each trade has.</figcaption>
-        </figure>
 
         <h2>One language, two devices</h2>
         <p>Both apps share one design system: warm paper and stone neutrals, ink text, brass as the single primary accent, and one hue per discipline so a tag reads the same on a phone in a mechanical room and on a Mac at a desk. Every token has a dark twin in the same family, and both apps offer System, Light and Dark. This site uses the same palette, which is why it looks the way it does.</p>
@@ -210,8 +195,8 @@
         </div>
 
         <h2>How it was built</h2>
-        <p>I founded Ledgeline Labs to build this. I own the product, the design system and the architecture, and I write and review the code with Claude Code as my primary engineering tool. The rule that mattered most: a log line or a passing test count is not a result. Every registration fix, bake and splat gets rendered and looked at, including a negative control, before it ships to the box the inspectors use.</p>
-        <div class="callout"><p>Status: in daily use on two buildings, a five-storey academic hall and a chapter house, with a campus-wide capture campaign planned for November 2026. The repositories are private while the product is pre-release.</p></div>
+        <p>I founded Ledgeline Labs to build this. I own the product, the design system and the architecture, and I write and review the code with Claude Code as my primary engineering tool. The rule that mattered most: a log line or a passing test count is not a result. Every registration fix and texture bake gets rendered and looked at, including a negative control, before it ships to the box the inspectors use.</p>
+        <div class="callout"><p>Status: in use on two buildings, a five-storey academic hall and a chapter house, with a campus-wide capture campaign next. The repositories are private while the product is pre-release.</p></div>
       </article>
     </div>
 

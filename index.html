@@ -7,14 +7,14 @@
   <meta name="description" content="Charlie Smith is a mechanical engineering student at WPI building Cairn and Plenum, a LiDAR capture-to-3D-record pipeline, plus research, manufacturing and data projects.">
   <meta property="og:title" content="Charlie Smith — Portfolio">
   <meta property="og:description" content="Mechanical engineer who ships the software too. Cairn & Plenum, LinkedIn+, water-from-air research, and a CNC-machined Stirling engine.">
-  <meta property="og:image" content="https://charliejsmith57.github.io/assets/images/plenum-unity-hall-splat.jpg">
+  <meta property="og:image" content="https://charliejsmith57.github.io/assets/images/plenum-unity-hall-cutaway.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>(function(){try{var t=localStorage.getItem('theme')||'system';if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=4">
+  <link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,10 +60,10 @@
           </div>
         </div>
         <div class="hero-visual">
-          <div class="hero-frame">
-            <img src="assets/images/plenum-unity-hall-splat-viewport.jpg" alt="Plenum rendering a photo-textured triangle splat of a Unity Hall hallway, with the walk path drawn in brass on the floor" width="1600" height="1391" fetchpriority="high">
+          <div class="hero-frame" style="aspect-ratio:2000/1303">
+            <img src="assets/images/plenum-unity-hall-view.jpg" alt="Plenum rendering a whole five-storey academic hall as one photo-textured 3D model built from iPhone LiDAR walk-throughs" width="2000" height="1303" fetchpriority="high">
             <span class="hud hud--tl"><span class="dot"></span> Plenum · Unity Hall</span>
-            <span class="hud hud--br">2,106,741 tris · triangle splat</span>
+            <span class="hud hud--br">25 M triangles · textured mesh</span>
           </div>
           <div class="hero-caption">
             <span>Captured with Cairn on iPhone · fused server-side · viewed in Plenum</span>
@@ -78,7 +78,7 @@
       <div class="container stats-grid">
         <div class="stat" data-reveal style="--i:0"><span class="stat-num">2028</span><span class="stat-label">Expected graduation</span></div>
         <div class="stat" data-reveal style="--i:1"><span class="stat-num"><span data-count="4">0</span></span><span class="stat-label">Apps &amp; services in production</span></div>
-        <div class="stat" data-reveal style="--i:2"><span class="stat-num"><span data-count="2.1">0</span><small>M</small></span><span class="stat-label">Triangles rendered live</span></div>
+        <div class="stat" data-reveal style="--i:2"><span class="stat-num"><span data-count="25">0</span><small>M</small></span><span class="stat-label">Triangles rendered live</span></div>
         <div class="stat" data-reveal style="--i:3"><span class="stat-num"><span data-count="1800">0</span><small>+</small></span><span class="stat-label">Connections mapped</span></div>
       </div>
     </section>
@@ -97,14 +97,7 @@
 
           <article class="card card--span6 card--brass" data-reveal style="--i:0">
             <div class="card-media">
-              <div class="compare" aria-label="Drag to compare the fused LiDAR mesh with the photo-textured triangle splat">
-                <img src="assets/images/plenum-unity-hall-splat.jpg" alt="Photo-textured triangle splat of a Unity Hall hallway in Plenum" loading="lazy" width="1600" height="1246">
-                <img class="top" src="assets/images/plenum-unity-hall-mesh.jpg" alt="Untextured fused LiDAR geometry of the same hallway in Plenum" loading="lazy" width="1600" height="1246">
-                <div class="handle" aria-hidden="true"></div>
-                <span class="hud lbl lbl--l">Geometry</span>
-                <span class="hud lbl lbl--r">Textured splat</span>
-                <input type="range" min="0" max="100" value="55" aria-label="Compare geometry and textured splat">
-              </div>
+              <img src="assets/images/plenum-unity-hall-cutaway.jpg" alt="Cutaway of one floor of an academic hall in Plenum, photo-textured from iPhone LiDAR walk-throughs" loading="lazy" width="1548" height="675">
             </div>
             <div class="card-body">
               <span class="card-kicker">Software · 3D capture</span>
